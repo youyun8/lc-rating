@@ -218,7 +218,7 @@
   },
   "1033555490": {
     "id": "1033555490",
-    "title": "統計 s[i] != s[i+1]（Python/Java/C++/Go）",
+    "title": "只需考慮長為 2 的子串，附思考題（Python/Java/C++/C/Go/JS/Rust）",
     "titleSlug": "nao-jin-ji-zhuan-wan-pythonjavacgo-by-en-qcm1",
     "time": 1698544481453,
     "problemId": "2914"
@@ -1756,6 +1756,13 @@
     "time": 1645336244705,
     "problemId": "2183"
   },
+  "13544352": {
+    "id": "13544352",
+    "title": "同一連通塊的點權可以隨意交換（Python/Java/C++/Go）",
+    "titleSlug": "tong-yi-lian-tong-kuai-de-dian-quan-ke-y-eyzs",
+    "time": 1795224402890,
+    "problemId": "1202"
+  },
   "1356002392": {
     "id": "1356002392",
     "title": "貪心，O(n) 一次遍歷（Python/Java/C++/C/Go/JS/Rust）",
@@ -2941,7 +2948,7 @@
   },
   "1615798591": {
     "id": "1615798591",
-    "title": "模擬",
+    "title": "證明：時間複雜度是 O(n)（Python/Java/C++/Go）",
     "titleSlug": "mo-ni-by-endlesscheng-2a18",
     "time": 1650168837779,
     "problemId": "2243"
@@ -3809,7 +3816,7 @@
   },
   "1785562293": {
     "id": "1785562293",
-    "title": "只有三種情況（Python/Java/C++/Go）",
+    "title": "只有三種情況（Python/Java/C++/C/Go/JS/Rust）",
     "titleSlug": "nao-jin-ji-zhuan-wan-by-endlesscheng-9l4m",
     "time": 1676736835771,
     "problemId": "2567"
@@ -4605,6 +4612,13 @@
     "time": 1642868066898,
     "problemId": "2144"
   },
+  "196311349": {
+    "id": "196311349",
+    "title": "滑動視窗 + SOS DP（Python/Java/C++/Go）",
+    "titleSlug": "hua-dong-chuang-kou-sos-dppythonjavacgo-zzbi4",
+    "time": 1795313377775,
+    "problemId": "4119"
+  },
   "1965849899": {
     "id": "1965849899",
     "title": "用歸納法思考（Python/Java/C++/Go/JS/Rust）",
@@ -5216,7 +5230,7 @@
   },
   "2111221864": {
     "id": "2111221864",
-    "title": "非暴力做法（Python/Java/C++/Go）",
+    "title": "非暴力做法，O(n) 時間（Python/Java/C++/Go）",
     "titleSlug": "fei-bao-li-zuo-fa-pythonjavacgo-by-endle-ydgs",
     "time": 1794716856254,
     "problemId": "4111"
@@ -7412,6 +7426,13 @@
     "time": 1761435114973,
     "problemId": "3724"
   },
+  "2594926829": {
+    "id": "2594926829",
+    "title": "兩種方法：腦筋急轉彎 / 狀態機 DP（Python/Java/C++/Go）",
+    "titleSlug": "nao-jin-ji-zhuan-wan-pai-xu-kuai-su-xuan-oe8u",
+    "time": 1795320432254,
+    "problemId": "4123"
+  },
   "2595565556": {
     "id": "2595565556",
     "title": "中序遍歷，簡潔寫法（Python/Java/C++/C/Go/JS/Rust）",
@@ -8308,6 +8329,13 @@
     "time": 1634400465252,
     "problemId": "2039"
   },
+  "2760553667": {
+    "id": "2760553667",
+    "title": "前字尾分解 + 二維 DP（Python/Java/C++/Go）",
+    "titleSlug": "qian-hou-zhui-fen-jie-er-wei-dppythonjav-mi5f",
+    "time": 1795309528117,
+    "problemId": "4118"
+  },
   "2762853048": {
     "id": "2762853048",
     "title": "貢獻法+單調堆疊，從三次遍歷到一次遍歷（Python/Java/C++/Go）",
@@ -8770,6 +8798,13 @@
     "time": 1730002049182,
     "problemId": "3337"
   },
+  "2852513183": {
+    "id": "2852513183",
+    "title": "證明：只需考慮兩種情況（Python/Java/C++/Go）",
+    "titleSlug": "zheng-ming-zhi-xu-kao-lu-liang-chong-qin-u7av",
+    "time": 1795307723524,
+    "problemId": "4117"
+  },
   "2855675520": {
     "id": "2855675520",
     "title": "結論題（Python/Java/C++/C/Go/JS/Rust）",
@@ -8972,6 +9007,13 @@
     "titleSlug": "ha-xi-biao-on-zuo-fa-pythonjavacgojsrust-whop",
     "time": 1732954893162,
     "problemId": "128"
+  },
+  "2900150673": {
+    "id": "2900150673",
+    "title": "簡潔寫法（Python/Java/C++/Go）",
+    "titleSlug": "jian-ji-xie-fa-pythonjavacgo-by-endlessc-9ui2",
+    "time": 1795306584918,
+    "problemId": "4116"
   },
   "290020167": {
     "id": "290020167",
@@ -13054,6 +13096,13 @@
     "time": 1744026563041,
     "problemId": "1342"
   },
+  "3775381283": {
+    "id": "3775381283",
+    "title": "遍歷（Python/Java/C++/Go）",
+    "titleSlug": "bian-li-pythonjavacgo-by-endlesscheng-ki8t",
+    "time": 1795320925065,
+    "problemId": "4120"
+  },
   "3775406013": {
     "id": "3775406013",
     "title": "二分答案 + DAG DP / 拓撲排序（Python/Java/C++/Go）",
@@ -14363,6 +14412,13 @@
     "time": 1699834479086,
     "problemId": "307"
   },
+  "4021161204": {
+    "id": "4021161204",
+    "title": "二分答案 + 容斥原理（Python/Java/C++/Go）",
+    "titleSlug": "er-fen-da-an-rong-chi-yuan-li-pythonjava-0xo9",
+    "time": 1794966450126,
+    "problemId": "1201"
+  },
   "4022402413": {
     "id": "4022402413",
     "title": "常用程式設計技巧（Python/Java/C++/Go）",
@@ -15268,7 +15324,7 @@
   },
   "4223638137": {
     "id": "4223638137",
-    "title": "O(n) 分組迴圈（Python/Java/C++/Go）",
+    "title": "兩種方法：分別計數 / 分組迴圈（Python/Java/C++/Go）",
     "titleSlug": "on-fen-zu-xun-huan-fu-ti-dan-pythonjavac-ep31",
     "time": 1712463070647,
     "problemId": "3105"
@@ -15539,6 +15595,13 @@
     "time": 1625976598690,
     "problemId": "1931"
   },
+  "4290989853": {
+    "id": "4290989853",
+    "title": "最小堆模擬（Python/Java/C++/Go）",
+    "titleSlug": "zui-xiao-dui-mo-ni-pythonjavacgo-by-endl-7av5",
+    "time": 1795320175225,
+    "problemId": "4122"
+  },
   "4293349857": {
     "id": "4293349857",
     "title": " 簡潔寫法（Python/Java/C++/C/Go/JS/Rust）",
@@ -15583,7 +15646,7 @@
   },
   "435622291": {
     "id": "435622291",
-    "title": "兩種方法：LogTrick + 單調堆疊 / 貢獻法，O(n) 時間（Python/Java/C++/Go）",
+    "title": "兩種方法：LogTrick / 單調堆疊貢獻法，O(n) 時間（Python/Java/C++/Go）",
     "titleSlug": "logtrick-dan-diao-zhan-pythonjavacgo-by-m1zrb",
     "time": 1794716709646,
     "problemId": "4114"
@@ -15671,6 +15734,13 @@
     "titleSlug": "you-xiang-tu-ou-la-lu-jing-by-endlessche-j2i3",
     "time": 1638679396712,
     "problemId": "2097"
+  },
+  "460688685": {
+    "id": "460688685",
+    "title": "遍歷連續相同段，修改段外的數（Python/Java/C++/Go）",
+    "titleSlug": "bian-li-lian-xu-xiang-tong-duan-xiu-gai-qj9ew",
+    "time": 1795320704500,
+    "problemId": "4121"
   },
   "462875391": {
     "id": "462875391",
