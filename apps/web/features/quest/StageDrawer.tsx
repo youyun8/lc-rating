@@ -17,6 +17,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Code2,
   Crown,
   ExternalLink,
   Lock,
@@ -39,9 +40,12 @@ interface StageDrawerProps {
   stage: QuestStage | null;
   theme: { accent: string; gradient: string };
   onSelect: (stage: QuestStage | null) => void;
+  /** Open the solving workspace on one of this stage's problems. */
+  onSolve: (stage: QuestStage, problemId: string) => void;
 }
 
-const stripNumber = (title: string) => title.replace(/^\d+(?:\.\d+)*\s*/, "");
+const stripNumber = (title: string) =>
+  title.replace(/^\d+(?:\.\d+)*\.?\s*/, "");
 
 /** Stage details in a side drawer: star meter, problems, quick AC. */
 export function StageDrawer({
@@ -50,6 +54,7 @@ export function StageDrawer({
   stage,
   theme,
   onSelect,
+  onSolve,
 }: StageDrawerProps) {
   const linkLanguage = useGlobalSettingsStore((state) => state.linkLanguage);
   const { setStatus, clearStatus } = useProblemProgress();
@@ -114,6 +119,16 @@ export function StageDrawer({
                       />
                     ))}
                   </div>
+                  {suggested && (
+                    <button
+                      type="button"
+                      onClick={() => onSolve(stage, suggested.id)}
+                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-sm font-bold text-foreground shadow-md transition-transform active:translate-y-px"
+                    >
+                      <Code2 className="h-4 w-4" />
+                      開始解題：{suggested.id}. {suggested.title}
+                    </button>
+                  )}
                   {stage.state === "locked" && (
                     <p className="mt-3 flex items-center gap-1.5 rounded-lg bg-black/20 px-2.5 py-1.5 text-xs">
                       <Lock className="h-3.5 w-3.5" />
@@ -157,12 +172,12 @@ export function StageDrawer({
                       <Check className="h-4 w-4" strokeWidth={3} />
                     </button>
                     <div className="min-w-0 flex-1">
-                      <a
-                        href={getLeetCodeProblemUrl(problem.slug, linkLanguage)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
+                        onClick={() => onSolve(stage, problem.id)}
+                        title="開啟編輯器解這題"
                         className={cn(
-                          "group inline-flex max-w-full items-center gap-1 text-sm font-medium hover:underline",
+                          "group inline-flex max-w-full items-center gap-1.5 text-left text-sm font-medium hover:underline",
                           problem.solved && "text-muted-foreground",
                         )}
                       >
@@ -172,8 +187,8 @@ export function StageDrawer({
                           </span>{" "}
                           {problem.title}
                         </span>
-                        <ExternalLink className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
-                      </a>
+                        <Code2 className="h-3.5 w-3.5 shrink-0 opacity-40 transition-opacity group-hover:opacity-80" />
+                      </button>
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px]">
                         {problem.rating !== null && (
                           <span
@@ -201,6 +216,16 @@ export function StageDrawer({
                         )}
                       </div>
                     </div>
+                    <a
+                      href={getLeetCodeProblemUrl(problem.slug, linkLanguage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="在 LeetCode 開啟"
+                      title="在 LeetCode 開啟"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
                     {/* On phones the check circle is enough; titles need the room. */}
                     <div className="hidden sm:block">
                       <ProgressSelector

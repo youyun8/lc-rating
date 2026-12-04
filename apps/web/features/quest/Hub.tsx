@@ -277,7 +277,7 @@ function QuestHub() {
                   {planTitle(resume.planKey)}
                 </p>
                 <p className="mt-2 text-2xl font-bold leading-tight sm:text-3xl">
-                  {resumeStage.title.replace(/^\d+(?:\.\d+)*\s*/, "")}
+                  {resumeStage.title.replace(/^\d+(?:\.\d+)*\.?\s*/, "")}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/85">
                   <StarRow

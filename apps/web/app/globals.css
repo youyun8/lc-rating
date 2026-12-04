@@ -966,3 +966,8 @@ html[data-reading-width="full"] {
   padding: 0;
   white-space: inherit;
 }
+
+/* 破關解題工作台是全螢幕的，右下角的同步浮鈕會蓋住它的工具列，開啟期間先藏起來。 */
+body:has([data-quest-workspace]) [data-floating-widget] {
+  display: none;
+}
