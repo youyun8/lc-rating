@@ -63,15 +63,29 @@ export const WORKSPACE_LANGUAGES = [
   { value: "kotlin", label: "Kotlin" },
 ] as const;
 
-export function templateFor(language: string) {
-  return TEMPLATES[language] ?? "";
+/**
+ * Starter code: LeetCode's official snippet when the relay fetched one
+ * (keyed by LeetCode language slug), else the generic shell above.
+ */
+export function templateFor(
+  language: string,
+  snippets?: Record<string, string>,
+  leetcodeLang?: string,
+) {
+  const official = leetcodeLang ? snippets?.[leetcodeLang] : undefined;
+  return official ?? TEMPLATES[language] ?? "";
 }
 
-/** True when the code is empty or still the untouched starter for any language. */
-export function isUntouched(code: string) {
+/**
+ * True when the code is empty or still an untouched starter: a generic shell
+ * or one of LeetCode's official snippets.
+ */
+export function isUntouched(code: string, snippets?: Record<string, string>) {
   const trimmed = code.trim();
   return (
     trimmed.length === 0 ||
-    Object.values(TEMPLATES).some((template) => template.trim() === trimmed)
+    [...Object.values(TEMPLATES), ...Object.values(snippets ?? {})].some(
+      (template) => template.trim() === trimmed,
+    )
   );
 }

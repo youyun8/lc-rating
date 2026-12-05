@@ -75,3 +75,16 @@ becomes the source of truth for those values after automation is enabled.
 - `GET /api/getprogress` — download user data.
 - `POST /api/uploadprogress` — upload user data.
 - `GET /api/health` — health check.
+- `GET /api/leetcode/question?site=com|cn&slug=…` — public problem data
+  (statement, official starter code, example tests), cached for a day.
+- `POST /api/leetcode/whoami` — check a user's LeetCode cookie.
+- `POST /api/leetcode/run` / `POST /api/leetcode/submit` — run or submit code.
+- `POST /api/leetcode/check` — poll a run or submission for its verdict.
+
+The LeetCode endpoints relay requests for the 破關 solving workspace, because
+browsers cannot call leetcode.com / leetcode.cn directly. They use LeetCode's
+unofficial web endpoints, so they can break or be blocked by LeetCode's bot
+protection at any time. The user's `LEETCODE_SESSION` and `csrftoken` stay in
+their own browser: each request carries them in the JSON body (never a header
+or URL), the Worker uses them for that one upstream call, and never stores or
+logs them.
