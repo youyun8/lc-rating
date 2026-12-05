@@ -1,6 +1,13 @@
 "use client";
 
 import { ProgressRing } from "@/components/common/ProgressRing";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { STUDYPLANS } from "@/config/constants";
 import {
@@ -16,15 +23,18 @@ import {
   BookOpen,
   Check,
   ChevronLeft,
+  ChevronRight,
+  Code2,
   Crown,
   ExternalLink,
+  ListChecks,
   Lock,
   MapPin,
   Swords,
   TableProperties,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import {
   nextProblem,
@@ -40,25 +50,36 @@ import { PlayerCard, StarRow } from "./PlayerCard";
 import { QuestCelebrations } from "./QuestCelebrations";
 import { StageDrawer } from "./StageDrawer";
 import { useQuestStore } from "./store";
+import type { WorkspaceTarget } from "./workspace/ProblemWorkspace";
 
-/** Horizontal offsets (px from centre) that make the path snake. */
-const PATH_OFFSETS = [0, 62, 86, 62, 0, -62, -86, -62];
-const TRACK_WIDTH = 320;
-/** On wider screens the snake swings further out. */
-const WIDE_SCALE = 1.7;
+// The editor bundle (CodeMirror) loads only when a problem is opened.
+const ProblemWorkspace = lazy(() => import("./workspace/ProblemWorkspace"));
 
-function useWideTrack() {
-  const [wide, setWide] = useState(false);
+/** Horizontal swing of the path, as a fraction of the widest offset. */
+const PATH_OFFSETS = [0, 0.72, 1, 0.72, 0, -0.72, -1, -0.72];
+/** Widest the track grows; beyond this the snake looks stretched. */
+const MAX_TRACK_WIDTH = 470;
+const MAX_SWING = 146;
+/** Width of a stage label; the swing keeps it inside the track. */
+const LABEL_WIDTH = 176;
+
+/** Width of an element, kept current with a ResizeObserver. */
+function useElementWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [width, setWidth] = useState(0);
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 640px)");
-    const update = () => setWide(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    const element = ref.current;
+    if (!element) return;
+    setWidth(element.clientWidth);
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(entry.contentRect.width);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
-  return wide;
+  return [ref, width] as const;
 }
-const ROW_HEIGHT = 150;
+const ROW_HEIGHT = 140;
 const NODE_SIZE = 64;
 const BOSS_SIZE = 84;
 
@@ -156,7 +177,7 @@ function StageNode({
           locked ? "text-muted-foreground" : "font-medium",
         )}
       >
-        {stage.title.replace(/^\d+(?:\.\d+)*\s*/, "")}
+        {stage.title.replace(/^\d+(?:\.\d+)*\.?\s*/, "")}
       </p>
       <p className="font-num text-[11px] text-muted-foreground">
         {stage.solved}/{stage.total}
@@ -223,14 +244,18 @@ function WorldTrack({
   theme: Theme;
   onSelect: (stage: QuestStage) => void;
 }) {
-  const wide = useWideTrack();
-  const scale = wide ? WIDE_SCALE : 1;
-  const trackWidth = TRACK_WIDTH + (wide ? 2 * 86 * (WIDE_SCALE - 1) : 0);
+  // The track fits whatever room it has, so it never pushes the page sideways.
+  const [frameRef, frameWidth] = useElementWidth<HTMLDivElement>();
+  const trackWidth = Math.min(frameWidth || 320, MAX_TRACK_WIDTH);
+  const swing = Math.max(
+    0,
+    Math.min(MAX_SWING, (trackWidth - LABEL_WIDTH) / 2),
+  );
   const bossStage = world.boss
     ? world.stages.find((s) => s.problems.some((p) => p.id === world.boss!.id))
     : undefined;
   const points = world.stages.map((_, i) => ({
-    x: trackWidth / 2 + PATH_OFFSETS[i % PATH_OFFSETS.length]! * scale,
+    x: trackWidth / 2 + PATH_OFFSETS[i % PATH_OFFSETS.length]! * swing,
     y: i * ROW_HEIGHT + NODE_SIZE / 2 + 8,
   }));
   if (bossStage) {
@@ -243,56 +268,58 @@ function WorldTrack({
     world.stages.length * ROW_HEIGHT + (bossStage ? BOSS_SIZE + 90 : 0);
 
   return (
-    <div className="relative mx-auto" style={{ width: trackWidth, height }}>
-      <svg
-        className="pointer-events-none absolute inset-0"
-        width={trackWidth}
-        height={height}
-        aria-hidden
-      >
-        {points.slice(1).map((to, i) => {
-          const from = points[i]!;
-          const midY = (from.y + to.y) / 2;
-          const d = `M ${from.x} ${from.y} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${to.y}`;
-          const done = (world.stages[i]?.stars ?? 0) > 0;
-          return (
-            <path
-              key={i}
-              d={d}
-              className="quest-path"
-              style={{ stroke: done ? theme.accent : "var(--border)" }}
-              strokeWidth={done ? 10 : 8}
-              strokeDasharray={done ? undefined : "2 14"}
-              opacity={done ? 0.55 : 1}
+    <div ref={frameRef} className="w-full">
+      <div className="relative mx-auto" style={{ width: trackWidth, height }}>
+        <svg
+          className="pointer-events-none absolute inset-0"
+          width={trackWidth}
+          height={height}
+          aria-hidden
+        >
+          {points.slice(1).map((to, i) => {
+            const from = points[i]!;
+            const midY = (from.y + to.y) / 2;
+            const d = `M ${from.x} ${from.y} C ${from.x} ${midY}, ${to.x} ${midY}, ${to.x} ${to.y}`;
+            const done = (world.stages[i]?.stars ?? 0) > 0;
+            return (
+              <path
+                key={i}
+                d={d}
+                className="quest-path"
+                style={{ stroke: done ? theme.accent : "var(--border)" }}
+                strokeWidth={done ? 10 : 8}
+                strokeDasharray={done ? undefined : "2 14"}
+                opacity={done ? 0.55 : 1}
+              />
+            );
+          })}
+        </svg>
+        {world.stages.map((stage, i) => (
+          <div
+            key={stage.key}
+            className="absolute flex -translate-x-1/2 justify-center"
+            style={{ left: points[i]!.x, top: i * ROW_HEIGHT + 8 }}
+          >
+            <StageNode
+              stage={stage}
+              isCurrent={stage.key === currentKey}
+              theme={theme}
+              onSelect={() => onSelect(stage)}
             />
-          );
-        })}
-      </svg>
-      {world.stages.map((stage, i) => (
-        <div
-          key={stage.key}
-          className="absolute flex -translate-x-1/2 justify-center"
-          style={{ left: points[i]!.x, top: i * ROW_HEIGHT + 8 }}
-        >
-          <StageNode
-            stage={stage}
-            isCurrent={stage.key === currentKey}
-            theme={theme}
-            onSelect={() => onSelect(stage)}
-          />
-        </div>
-      ))}
-      {bossStage && (
-        <div
-          className="absolute flex -translate-x-1/2 justify-center"
-          style={{
-            left: trackWidth / 2,
-            top: world.stages.length * ROW_HEIGHT + 8,
-          }}
-        >
-          <BossNode world={world} onSelect={() => onSelect(bossStage)} />
-        </div>
-      )}
+          </div>
+        ))}
+        {bossStage && (
+          <div
+            className="absolute flex -translate-x-1/2 justify-center"
+            style={{
+              left: trackWidth / 2,
+              top: world.stages.length * ROW_HEIGHT + 8,
+            }}
+          >
+            <BossNode world={world} onSelect={() => onSelect(bossStage)} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -322,7 +349,7 @@ function WorldSignpost({ world, theme }: { world: QuestWorld; theme: Theme }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="truncate font-bold">
-          {world.title.replace(/^\d+(?:\.\d+)*\s*/, "")}
+          {world.title.replace(/^\d+(?:\.\d+)*\.?\s*/, "")}
         </p>
         <p className="font-num text-xs text-muted-foreground">
           ★ {world.stars}/{world.maxStars} · {world.solved}/{world.total} 題
@@ -351,10 +378,12 @@ function MissionCard({
   stage,
   theme,
   onOpen,
+  onSolve,
 }: {
   stage: QuestStage | null;
   theme: Theme;
   onOpen: () => void;
+  onSolve: (problemId: string) => void;
 }) {
   const linkLanguage = useGlobalSettingsStore((state) => state.linkLanguage);
   const { setStatus } = useProblemProgress();
@@ -375,45 +404,44 @@ function MissionCard({
           目前任務
         </p>
         <p className="mt-1 text-lg font-bold leading-snug">
-          {stage.title.replace(/^\d+(?:\.\d+)*\s*/, "")}
+          {stage.title.replace(/^\d+(?:\.\d+)*\.?\s*/, "")}
         </p>
         <div className="mt-2 flex items-center gap-2">
           <StarRow stars={stage.stars} size="h-4 w-4" className="text-white" />
           <span className="font-num text-xs text-white/85">
-            {stage.solved}/{stage.total}
+            {stage.solved}/{stage.total} · 再 AC {problemsToNextStar(stage)}{" "}
+            題拿下一顆星
           </span>
         </div>
       </div>
       <div className="space-y-3 p-4">
-        <p className="text-sm text-muted-foreground">
-          再 AC{" "}
-          <span className="font-num font-bold text-foreground">
-            {problemsToNextStar(stage)}
-          </span>{" "}
-          題拿到下一顆星
-        </p>
         {suggested && (
           <div className="rounded-xl border border-border/70 bg-muted/40 p-3">
             <p className="text-[11px] font-medium text-muted-foreground">
               建議下一題
-            </p>
-            <a
-              href={getLeetCodeProblemUrl(suggested.slug, linkLanguage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-0.5 flex items-start gap-1 text-sm font-semibold hover:underline"
-            >
-              <span>
-                {suggested.id}. {suggested.title}
-              </span>
-              <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-60" />
-            </a>
-            <div className="mt-2 flex items-center gap-2">
               {suggested.rating !== null && (
-                <span className="font-num text-xs text-muted-foreground">
-                  {Math.round(suggested.rating)}
+                <span className="font-num ml-1.5">
+                  · 分數 {Math.round(suggested.rating)}
                 </span>
               )}
+            </p>
+            <button
+              type="button"
+              onClick={() => onSolve(suggested.id)}
+              className="mt-0.5 text-left text-sm font-semibold hover:underline"
+            >
+              {suggested.id}. {suggested.title}
+            </button>
+            <div className="mt-2 flex items-center gap-2">
+              <a
+                href={getLeetCodeProblemUrl(suggested.slug, linkLanguage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+              >
+                LeetCode
+                <ExternalLink className="h-3 w-3" />
+              </a>
               <button
                 type="button"
                 onClick={() => setStatus(suggested.id, SOLVED_KEY)}
@@ -424,13 +452,24 @@ function MissionCard({
             </div>
           </div>
         )}
+        {suggested && (
+          <button
+            type="button"
+            onClick={() => onSolve(suggested.id)}
+            className="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-white shadow-sm transition-transform active:translate-y-px"
+            style={{ background: theme.gradient }}
+          >
+            <Code2 className="h-4 w-4" />
+            開始解題
+          </button>
+        )}
         <button
           type="button"
           onClick={onOpen}
-          className="w-full rounded-xl py-2.5 text-sm font-bold text-white shadow-sm transition-transform active:translate-y-px"
-          style={{ background: theme.gradient }}
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-border/70 py-2 text-sm font-medium hover:bg-muted"
         >
-          開啟關卡
+          <ListChecks className="h-4 w-4" />
+          查看本關 {stage.total} 題
         </button>
       </div>
     </div>
@@ -473,7 +512,7 @@ function WorldNavigator({
                   !world.unlocked && "text-muted-foreground",
                 )}
               >
-                {world.title.replace(/^\d+(?:\.\d+)*\s*/, "")}
+                {world.title.replace(/^\d+(?:\.\d+)*\.?\s*/, "")}
               </span>
               {world.boss?.solved && (
                 <Crown className="h-3.5 w-3.5 shrink-0 text-gold" />
@@ -489,7 +528,11 @@ function WorldNavigator({
   );
 }
 
-function RegionTabs({
+/**
+ * Topic picker. Chips wrap onto new rows instead of scrolling sideways; on
+ * phones a dropdown with previous/next buttons takes less room.
+ */
+function RegionPicker({
   regions,
   active,
   theme,
@@ -500,19 +543,63 @@ function RegionTabs({
   theme: Theme;
   onChange: (index: number) => void;
 }) {
+  const percent = (region: QuestRegion) =>
+    region.total > 0 ? Math.round((region.solved / region.total) * 100) : 0;
+  const position = regions.findIndex((region) => region.index === active);
+  const prev = regions[position - 1];
+  const next = regions[position + 1];
   return (
-    <div className="-mx-3 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
-      <div className="flex min-w-max gap-2">
+    <>
+      <div className="flex items-center gap-2 sm:hidden">
+        <button
+          type="button"
+          disabled={!prev}
+          onClick={() => prev && onChange(prev.index)}
+          aria-label="上一個主題"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-card disabled:opacity-40"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <Select
+          value={String(active)}
+          onValueChange={(value) => onChange(Number(value))}
+        >
+          <SelectTrigger
+            className="h-10 min-w-0 flex-1 rounded-xl bg-card text-sm font-semibold"
+            aria-label="選擇主題"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {regions.map((region) => (
+              <SelectItem key={region.index} value={String(region.index)}>
+                {region.index + 1}. {regionLabel(region.title)} ·{" "}
+                {percent(region)}%
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <button
+          type="button"
+          disabled={!next}
+          onClick={() => next && onChange(next.index)}
+          aria-label="下一個主題"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-card disabled:opacity-40"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+      <div className="hidden grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-2 sm:grid">
         {regions.map((region) => {
           const selected = region.index === active;
-          const pct = region.total > 0 ? region.solved / region.total : 0;
           return (
             <button
               key={region.index}
               type="button"
               onClick={() => onChange(region.index)}
+              aria-pressed={selected}
               className={cn(
-                "flex items-center gap-2 rounded-full border py-1 pl-1 pr-3.5 text-sm font-medium transition-colors",
+                "flex min-w-0 items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-left text-sm font-medium transition-colors",
                 selected
                   ? "border-transparent text-white shadow-md"
                   : "border-border/70 bg-card text-foreground hover:bg-muted",
@@ -520,7 +607,7 @@ function RegionTabs({
               style={selected ? { background: theme.gradient } : undefined}
             >
               <ProgressRing
-                value={pct}
+                value={percent(region) / 100}
                 size={28}
                 stroke={3}
                 color={selected ? "white" : theme.accent}
@@ -530,12 +617,14 @@ function RegionTabs({
                   {region.index + 1}
                 </span>
               </ProgressRing>
-              {regionLabel(region.title)}
+              <span className="min-w-0 truncate">
+                {regionLabel(region.title)}
+              </span>
             </button>
           );
         })}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -561,6 +650,10 @@ function StageMap({ plan }: { plan: string }) {
   const setFreeMode = useQuestStore((state) => state.setFreeMode);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [regionIndex, setRegionIndex] = useState<number | null>(null);
+  const [solving, setSolving] = useState<{
+    stageKey: string;
+    problemId: string;
+  } | null>(null);
 
   const map = maps[plan];
   const planTheme = studyPlanThemes[plan] ?? defaultTheme;
@@ -623,6 +716,19 @@ function StageMap({ plan }: { plan: string }) {
       .find((s) => s.state === "cleared") ??
     null;
   const pct = map.total > 0 ? map.solved / map.total : 0;
+
+  const solvingStage = solving
+    ? map.stages.find((s) => s.key === solving.stageKey)
+    : undefined;
+  const workspaceTarget: WorkspaceTarget | null =
+    solving && solvingStage
+      ? {
+          problemId: solving.problemId,
+          problems: solvingStage.problems,
+          contextLabel: solvingStage.title.replace(/^\d+(?:\.\d+)*\.?\s*/, ""),
+          bossId: map.worlds[solvingStage.worldIndex]?.boss?.id ?? null,
+        }
+      : null;
 
   return (
     <div className="min-h-screen bg-background font-han">
@@ -691,7 +797,7 @@ function StageMap({ plan }: { plan: string }) {
 
         {map.regions.length > 1 && (
           <div className="mt-4">
-            <RegionTabs
+            <RegionPicker
               regions={map.regions}
               active={activeRegion.index}
               theme={theme}
@@ -709,6 +815,10 @@ function StageMap({ plan }: { plan: string }) {
               stage={regionCurrent}
               theme={theme}
               onOpen={() => regionCurrent && setSelectedKey(regionCurrent.key)}
+              onSolve={(problemId) =>
+                regionCurrent &&
+                setSolving({ stageKey: regionCurrent.key, problemId })
+              }
             />
             <div className="hidden lg:block">
               <WorldNavigator region={activeRegion} theme={theme} />
@@ -763,7 +873,23 @@ function StageMap({ plan }: { plan: string }) {
         stage={selected}
         theme={theme}
         onSelect={(stage) => setSelectedKey(stage?.key ?? null)}
+        onSolve={(stage, problemId) =>
+          setSolving({ stageKey: stage.key, problemId })
+        }
       />
+
+      {workspaceTarget && (
+        <Suspense fallback={null}>
+          <ProblemWorkspace
+            target={workspaceTarget}
+            theme={theme}
+            onNavigate={(problemId) =>
+              setSolving((prev) => prev && { ...prev, problemId })
+            }
+            onClose={() => setSolving(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

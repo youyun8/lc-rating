@@ -93,7 +93,7 @@ const FloatingSyncButton = () => {
   };
 
   return (
-    <div ref={containerRef} className={wrapperClass}>
+    <div ref={containerRef} className={wrapperClass} data-floating-widget>
       {open ? (
         <div className="w-[min(calc(100vw-2rem),320px)] space-y-3 rounded-2xl border bg-background/95 p-3.5 shadow-xl backdrop-blur supports-[backdrop-filter]:bg-background/85">
           <div className="flex items-start justify-between gap-2">

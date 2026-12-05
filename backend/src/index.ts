@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { leetcode } from "./leetcode";
 
 type Language = "zh" | "en";
 type ThemePreference = "system" | "light" | "dark";
@@ -482,13 +483,21 @@ app.get("/api/getprogress", async (c) => {
   }
 });
 
+// LeetCode relay for the quest workspace (see leetcode.ts).
+app.route("/api/leetcode", leetcode);
+
 // Health check
 app.get("/api/health", (c) => {
   return c.json({
     success: true,
     message: "OK",
     storageSchemaVersion: 2,
-    capabilities: ["progress", "problemNotes", "problemSolutions"],
+    capabilities: [
+      "progress",
+      "problemNotes",
+      "problemSolutions",
+      "leetcodeRelay",
+    ],
   });
 });
 

@@ -13,6 +13,8 @@ interface QuestUiState {
   /** Achievement ids already celebrated. */
   seenAchievements: string[];
   seenLevel: number;
+  /** Language the solving workspace starts new solutions in. */
+  editorLanguage: string;
   /**
    * False until the first snapshot is taken, so a returning player isn't
    * flooded with celebrations for everything they did before this feature.
@@ -22,6 +24,7 @@ interface QuestUiState {
 
 interface QuestUiActions {
   setFreeMode: (value: boolean) => void;
+  setEditorLanguage: (value: string) => void;
   markSeen: (snapshot: {
     stars: Record<string, number>;
     achievements: string[];
@@ -36,8 +39,10 @@ export const useQuestStore = create<QuestUiState & QuestUiActions>()(
       seenStars: {},
       seenAchievements: [],
       seenLevel: 1,
+      editorLanguage: "cpp",
       initialized: false,
       setFreeMode: (freeMode) => set({ freeMode }),
+      setEditorLanguage: (editorLanguage) => set({ editorLanguage }),
       markSeen: ({ stars, achievements, level }) =>
         set({
           seenStars: stars,
