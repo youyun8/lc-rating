@@ -120,7 +120,7 @@
   },
   "10205408": {
     "id": "10205408",
-    "title": "O(nlogn) 做法：用並查集維護朋友關係，同時用雜湊表維護代表元之間能否成為朋友",
+    "title": "兩種方法：暴力列舉 / 啟發式合併（Python/Java/C++/Go）",
     "titleSlug": "bing-cha-ji-by-endlesscheng-8ipg",
     "time": 1636862843603,
     "problemId": "2076"
@@ -6390,6 +6390,13 @@
     "time": 1679669472108,
     "problemId": "1574"
   },
+  "2365177563": {
+    "id": "2365177563",
+    "title": "拓撲排序：課程學習順序（Python/Java/C++/Go/JS/Rust）",
+    "titleSlug": "tuo-bu-pai-xu-ke-cheng-xue-xi-shun-xu-py-450w",
+    "time": 1795740205251,
+    "problemId": "210"
+  },
   "2367530548": {
     "id": "2367530548",
     "title": "列舉右維護左（Python/Java/C++/Go）",
@@ -11535,6 +11542,13 @@
     "time": 1737249009811,
     "problemId": "3425"
   },
+  "3426314095": {
+    "id": "3426314095",
+    "title": "式子變形 + 樹狀陣列（Python/Java/C++/Go）",
+    "titleSlug": "shi-zi-bian-xing-shu-zhuang-shu-zu-pytho-tt9r",
+    "time": 1795925009548,
+    "problemId": "4128"
+  },
   "3427404671": {
     "id": "3427404671",
     "title": "【動畫】從兩數之和中，我們可以學到什麼？（Python/Java/C++/C/Go/JS/Rust）",
@@ -11779,6 +11793,13 @@
     "titleSlug": "fft-mo-ban-by-endlesscheng-9e92",
     "time": 1747114810350,
     "problemId": "3549"
+  },
+  "3479038094": {
+    "id": "3479038094",
+    "title": "O(log) 做法（Python/Java/C++/Go）",
+    "titleSlug": "olog-zuo-fa-pythonjavacgo-by-endlesschen-e0qx",
+    "time": 1795925193233,
+    "problemId": "4126"
   },
   "3479331952": {
     "id": "3479331952",
@@ -12199,6 +12220,13 @@
     "titleSlug": "pai-xu-lispythonjavacgo-by-endlesscheng-803g",
     "time": 1726358547518,
     "problemId": "3288"
+  },
+  "3562471654": {
+    "id": "3562471654",
+    "title": "狀態機 DP + 二分查詢 / 三指標（Python/Java/C++/Go）",
+    "titleSlug": "zhuang-tai-ji-dp-er-fen-cha-zhao-pythonj-wza7",
+    "time": 1795924941712,
+    "problemId": "4127"
   },
   "3562926842": {
     "id": "3562926842",
@@ -16329,6 +16357,13 @@
     "titleSlug": "xiang-lin-xiang-guan-xing-dppythonjavacg-uqlr",
     "time": 1783829235269,
     "problemId": "3989"
+  },
+  "581865360": {
+    "id": "581865360",
+    "title": "不用字串的做法（Python/Java/C++/Go）",
+    "titleSlug": "bu-yong-zi-fu-chuan-de-zuo-fa-pythonjava-jmox",
+    "time": 1795925390569,
+    "problemId": "4125"
   },
   "586474794": {
     "id": "586474794",
