@@ -5125,7 +5125,7 @@
   },
   "2070962878": {
     "id": "2070962878",
-    "title": "O(mn) 動態規劃",
+    "title": "圖解（Python/Java/C++/Go）",
     "titleSlug": "dong-tai-gui-hua-by-endlesscheng-depp",
     "time": 1638029805157,
     "problemId": "2088"
@@ -10928,7 +10928,7 @@
   },
   "32848909": {
     "id": "32848909",
-    "title": "線性做法",
+    "title": "簡單題，簡單做（Python/Java/C++/C/Go/JS/Rust）",
     "titleSlug": "xian-xing-zuo-fa-by-endlesscheng-pgbv",
     "time": 1628395565093,
     "problemId": "1961"
@@ -12741,7 +12741,7 @@
   },
   "3674750599": {
     "id": "3674750599",
-    "title": "Go 模擬",
+    "title": "先找左上角，再找右下角（Python/Java/C++/C/Go/JS/Rust）",
     "titleSlug": "go-mo-ni-by-endlesscheng-j42f",
     "time": 1630771690753,
     "problemId": "1992"
