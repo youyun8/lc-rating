@@ -1924,6 +1924,13 @@
     "time": 1713398501572,
     "problemId": "2007"
   },
+  "139605950": {
+    "id": "139605950",
+    "title": "相鄰相關子序列 DP（Python/Java/C++/Go）",
+    "titleSlug": "xiang-lin-xiang-guan-zi-xu-lie-dppythonj-vrfa",
+    "time": 1797134647715,
+    "problemId": "4141"
+  },
   "1397267615": {
     "id": "1397267615",
     "title": "倍數容斥+字首和+二分查詢（Python/Java/C++/Go）",
@@ -2581,6 +2588,13 @@
     "titleSlug": "bao-li-mo-ni-by-endlesscheng-8u6v",
     "time": 1640491727118,
     "problemId": "2120"
+  },
+  "152772336": {
+    "id": "152772336",
+    "title": "列舉右維護左（Python/Java/C++/Go）",
+    "titleSlug": "mei-ju-you-wei-hu-zuo-pythonjavacgo-by-e-ohur",
+    "time": 1797134534043,
+    "problemId": "4140"
   },
   "1528579119": {
     "id": "1528579119",
@@ -7148,7 +7162,7 @@
   },
   "2525250292": {
     "id": "2525250292",
-    "title": "構造題，O(n) 做法（Python/Java/C++/Go）",
+    "title": "構造題，O(n) 做法，至多交換兩次（Python/Java/C++/Go）",
     "titleSlug": "gou-zao-ti-on-zuo-fa-pythonjavacgo-by-en-7mxy",
     "time": 1796518425582,
     "problemId": "4132"
@@ -8443,7 +8457,7 @@
   },
   "2777743854": {
     "id": "2777743854",
-    "title": "預處理 + 暴力列舉",
+    "title": "暴力（Python/Java/C++/Go）",
     "titleSlug": "by-endlesscheng-jocl",
     "time": 1654989396568,
     "problemId": "2301"
@@ -13756,7 +13770,7 @@
   },
   "3896100345": {
     "id": "3896100345",
-    "title": "O(n) 做法（Python/Java/C++/Go）",
+    "title": "只需模擬兩輪，O(n) 時間 + O(1) 空間（Python/Java/C++/Go）",
     "titleSlug": "on-zuo-fa-pythonjavacgo-by-endlesscheng-pfsv",
     "time": 1796535133139,
     "problemId": "4134"
@@ -14624,7 +14638,7 @@
   },
   "4058134239": {
     "id": "4058134239",
-    "title": "兩種做法：正序（利用特殊條件） or 逆序（更加通用）",
+    "title": "兩種做法：正序 / 倒序（Python/Java/C++/Go）",
     "titleSlug": "naojin-by-endlesscheng-aq0n",
     "time": 1654402814186,
     "problemId": "2295"
@@ -15814,7 +15828,7 @@
   },
   "459732998": {
     "id": "459732998",
-    "title": "有向圖尤拉路徑",
+    "title": "有向圖尤拉路徑（Python/Java/C++/Go）",
     "titleSlug": "you-xiang-tu-ou-la-lu-jing-by-endlessche-j2i3",
     "time": 1638679396712,
     "problemId": "2097"
@@ -17212,6 +17226,13 @@
     "time": 1628570169962,
     "problemId": "233"
   },
+  "761257375": {
+    "id": "761257375",
+    "title": "前字尾分解 + 二分答案（Python/Java/C++/Go）",
+    "titleSlug": "qian-hou-zhui-fen-jie-er-fen-da-an-pytho-s8qf",
+    "time": 1797134829902,
+    "problemId": "4142"
+  },
   "761828406": {
     "id": "761828406",
     "title": "字首和最佳化多重揹包（Python/Java/C++/Go）",
@@ -17288,6 +17309,13 @@
     "titleSlug": "onlogn-pai-xu-shuang-zhi-zhen-by-endless-qk40",
     "time": 1692498308366,
     "problemId": "2824"
+  },
+  "777926755": {
+    "id": "777926755",
+    "title": "腦筋急轉彎，O(1) 一行程式碼（Python/Java/C++/Go）",
+    "titleSlug": "nao-jin-ji-zhuan-wan-o1-yi-xing-dai-ma-p-0bgh",
+    "time": 1797134920989,
+    "problemId": "4139"
   },
   "778347498": {
     "id": "778347498",
