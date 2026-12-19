@@ -24,13 +24,9 @@ sync. The Worker stores user data in the `LC_RATING_DATA` KV namespace.
 4. For automatic deployment, add these GitHub Actions secrets:
    - `CLOUDFLARE_API_TOKEN` — scoped to Workers deployment for this account.
    - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
-   - `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `JWT_SECRET` — the Worker
-     secret values.
 
-   The workflow writes the three Worker secrets during deployment. They are
-   never stored in the repository.
-
-   For a manual-only deployment, set the Worker secrets with Wrangler instead:
+   Manage the three Worker secrets directly in Cloudflare (the workflow deploys
+   code only and preserves existing Worker secrets):
 
    ```bash
    pnpm --filter lc-rating-backend exec wrangler secret put GITHUB_CLIENT_ID
@@ -65,8 +61,8 @@ Worker source or configuration changes. For a manual deployment:
 pnpm backend:deploy
 ```
 
-The workflow syncs the three Worker secrets on deployment, so GitHub Actions
-becomes the source of truth for those values after automation is enabled.
+The workflow deploys code only and does not overwrite the three Worker secrets
+configured on Cloudflare.
 
 ## API
 
