@@ -278,6 +278,36 @@ function mergeRecordsByTimestamp<T>(
   return { values, timestamps };
 }
 
+async function revokeGitHubGrant(
+  clientId: string,
+  clientSecret: string,
+  accessToken: string,
+) {
+  try {
+    const credentials = btoa(`${clientId}:${clientSecret}`);
+    const response = await fetch(
+      `https://api.github.com/applications/${encodeURIComponent(clientId)}/grant`,
+      {
+        method: "DELETE",
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Basic ${credentials}`,
+          "Content-Type": "application/json",
+          "User-Agent": "lc-rating-backend",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: JSON.stringify({ access_token: accessToken }),
+      },
+    );
+
+    if (!response.ok) {
+      console.error("Failed to revoke GitHub OAuth grant:", response.status);
+    }
+  } catch (error) {
+    console.error("Error revoking GitHub OAuth grant:", error);
+  }
+}
+
 // CORS middleware
 app.use("*", async (c, next) => {
   const corsMiddleware = cors({
@@ -363,6 +393,12 @@ app.get("/api/callback", async (c) => {
         username: userData.login,
       },
       c.env.JWT_SECRET,
+    );
+
+    await revokeGitHubGrant(
+      c.env.GITHUB_CLIENT_ID,
+      c.env.GITHUB_CLIENT_SECRET,
+      tokenData.access_token,
     );
 
     // Redirect back to frontend with token
